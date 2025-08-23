@@ -3,7 +3,6 @@ using CookiesRecepie.Models;
 using CookiesRecepie.Repositories;
 using CookiesRecepie.Services;
 using CookiesRecepie.UI;
-using CookiesRecepie.Utilities;
 
 // create and sort a list with all available ingredients
 var allIngredients = new List<Ingredient>
@@ -20,24 +19,10 @@ var allIngredients = new List<Ingredient>
 allIngredients.Sort((a, b) => string.Compare(a.ID.ToString(), b.ID.ToString()));
 
 // create and prepare repositories and instances
-var repositoryType = RepositoryType.Txt;
-var fsRepository = new FileSystemRepository(repositoryType);
+var fsRepository = new FileSystemRepository(RepositoryType.Txt);
 var repositoryService = new RepositoryService(fsRepository, allIngredients);
 var consoleWritter = new ConsoleWritter(allIngredients, repositoryService);
 
 // Start application
-consoleWritter.InitialMessage();
-var userIDChoices = consoleWritter.AskToAddIngredients();
-var userValidIDChoiches = UserInputValidator.ValidateIngredientsIDs(userIDChoices);
-
-if (userValidIDChoiches.Count > 0)
-{
-    consoleWritter.PrintRecipeAdded(userValidIDChoiches);
-}
-else
-{
-    consoleWritter.PrintNoneRecipeAddedMessage();
-}
-
-// Save recipe in the repository
-repositoryService.Save(userValidIDChoiches);
+CookiesRecipe cookiesRecipe = new (fsRepository, repositoryService, consoleWritter);
+cookiesRecipe.Run();

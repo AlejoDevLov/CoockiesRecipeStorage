@@ -8,22 +8,22 @@ using CookiesRecepie.Utilities;
 
 namespace CookiesRecepie.UI
 {
-    public class ConsoleWritter(List<Ingredient> allIngredients, RepositoryService repositoryService)
+    public class ConsoleWritter(List<Ingredient> allIngredients, RepositoryService repositoryService): MessagePrinter
     {
-        private readonly List<Ingredient> _allIngredients = allIngredients;
-        private readonly RepositoryService _repositoryService = repositoryService;
+        private readonly List<Ingredient> allIngredients = allIngredients;
+        // private readonly RepositoryService _repositoryService = repositoryService;
 
-        public void InitialMessage()
+        public override void InitialMessage()
         {
             PrintExistentRecipes();
             Console.WriteLine("Create a new cookie recipe! Available ingredients are:");
-            foreach (var ingredient in _allIngredients)
+            foreach (var ingredient in allIngredients)
             {
                 Console.WriteLine($"{ingredient.ID}. {ingredient.Name}");
             }
         }
 
-        public List<int> AskToAddIngredients()
+        public override List<int> AskToAddIngredients()
         {
             var listOfIDs = new List<int>();
             var runLoop = true;
@@ -37,12 +37,12 @@ namespace CookiesRecepie.UI
             return listOfIDs;
         }
 
-        public void PrintRecipeAdded(List<int> idOfRecipe)
+        public override void PrintRecipeAdded(List<int> idOfRecipe)
         {
             Console.WriteLine("Recipe added:");
             foreach (var id in idOfRecipe)
             {
-                Ingredient? ingredient = _allIngredients.FirstOrDefault(ingr => ingr.ID == id);
+                Ingredient? ingredient = allIngredients.FirstOrDefault(ingr => ingr.ID == id);
                 if (ingredient != null)
                 {
                     PrintIngredient(ingredient);
@@ -51,20 +51,20 @@ namespace CookiesRecepie.UI
             PrintFinalMessage();
         }
 
-        public void PrintNoneRecipeAddedMessage() {
+        public override void PrintNoneRecipeAddedMessage() {
             Console.WriteLine("No ingredients have been selected. Recipe will not be saved.");
             PrintFinalMessage();
         }
 
-        private void PrintFinalMessage()
+        protected override void PrintFinalMessage()
         {
             Console.WriteLine("Press any key to exit.");
             Console.ReadKey();
         }
 
-        private void PrintExistentRecipes()
+        protected override void PrintExistentRecipes()
         {
-            if (!RecipeValidator.CheckFolderAndFile(_repositoryService)) return;
+            if (!RecipeValidator.CheckFolderAndFile(repositoryService)) return;
 
             var recipesFromFile = repositoryService.Read();
             Console.WriteLine("Existent recipes are:" + Environment.NewLine);
@@ -74,7 +74,7 @@ namespace CookiesRecepie.UI
             {
                 for (var i = 0; i < listOfRecipesAsString.Count; i++)
                 {
-                    var ingrdients = RecipeFormater.StringOfRecipesToIngredients(_allIngredients, listOfRecipesAsString[i]);
+                    var ingrdients = RecipeFormater.StringOfRecipesToIngredients(allIngredients, listOfRecipesAsString[i]);
                     Console.WriteLine($"***** {i + 1} *****");
                     foreach (var ingredient in ingrdients)
                     {
@@ -84,7 +84,7 @@ namespace CookiesRecepie.UI
             }
         }
 
-        private void PrintIngredient(Ingredient ingredient)
+        protected override void PrintIngredient(Ingredient ingredient)
         {
             Console.WriteLine($"{ingredient.Name}. {ingredient.PreparationInstructions()}.{Environment.NewLine}");
         }
