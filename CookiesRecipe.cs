@@ -5,14 +5,11 @@ using CookiesRecepie.Utilities;
 
 public class CookiesRecipe
 {
-
-    private readonly Repository _repository;
     private readonly RepositoryService _repositoryService;
     private readonly MessagePrinter _messagePrinter;
 
-    public CookiesRecipe(Repository repository, RepositoryService repositoryService, MessagePrinter messagePrinter)
+    public CookiesRecipe( RepositoryService repositoryService, MessagePrinter messagePrinter)
     {
-        _repository = repository;
         _repositoryService = repositoryService;
         _messagePrinter = messagePrinter;
     }

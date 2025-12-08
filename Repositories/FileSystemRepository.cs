@@ -2,26 +2,10 @@
 
 namespace CookiesRecepie.Repositories
 {
-    public class FileSystemRepository : Repository
+    public class FileSystemRepository(string basePath, string directoryPath) : Repository
     {
-        private readonly RepositoryType _repositoryType;
-
-        protected override string BasePath { get; set; } = "C:\\Users\\alejo\\Programming\\C#\\CookiesRecepie\\CookiesRecepie\\outputs\\recipes";
-        private string _directoryPath { get; } = "C:\\Users\\alejo\\Programming\\C#\\CookiesRecepie\\CookiesRecepie\\outputs";
-
-        public FileSystemRepository(RepositoryType repositoryType)
-        {
-            _repositoryType = repositoryType;
-
-            string extension = repositoryType switch
-            {
-                RepositoryType.Json => ".json",
-                RepositoryType.Txt => ".txt",
-                _ => throw new ArgumentOutOfRangeException(nameof(repositoryType), "Unsupported repository type")
-            };
-
-            BasePath += extension;
-        }
+        protected override string BasePath { get; } = basePath;
+        private string _directoryPath { get; } = directoryPath;
 
         public override void Save(string recipe)
         {

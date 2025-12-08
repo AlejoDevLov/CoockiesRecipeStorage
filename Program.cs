@@ -5,8 +5,8 @@ using CookiesRecepie.Services;
 using CookiesRecepie.UI;
 
 // create and sort a list with all available ingredients
-var allIngredients = new List<Ingredient>
-{
+List<Ingredient> allIngredients =
+[
     new Butter(),
     new Cardamom(),
     new Chocolate(),
@@ -15,14 +15,19 @@ var allIngredients = new List<Ingredient>
     new CoconutFlour(),
     new Sugar(),
     new WheatFlour()
-};
-allIngredients.Sort((a, b) => string.Compare(a.ID.ToString(), b.ID.ToString()));
+];
+
+var sortedIngredients = allIngredients.OrderBy(ingredient => ingredient.ID).ToList();
 
 // create and prepare repositories and instances
-var fsRepository = new FileSystemRepository(RepositoryType.Txt);
-var repositoryService = new RepositoryService(fsRepository, allIngredients);
-var consoleWritter = new ConsoleWritter(allIngredients, repositoryService);
+var repositoryService = new RepositoryService(
+        new FileSystemRepository(
+            "C:\\Users\\alejo\\Programming\\C#\\CookiesRecepie\\CookiesRecepie\\outputs\\recipes.txt",
+            "C:\\Users\\alejo\\Programming\\C#\\CookiesRecepie\\CookiesRecepie\\outputs")
+        );
+
+var consoleWritter = new ConsoleWritter(sortedIngredients, repositoryService);
 
 // Start application
-CookiesRecipe cookiesRecipe = new (fsRepository, repositoryService, consoleWritter);
+CookiesRecipe cookiesRecipe = new ( repositoryService, consoleWritter);
 cookiesRecipe.Run();

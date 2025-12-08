@@ -1,18 +1,16 @@
-using CookiesRecepie.Models;
 using CookiesRecepie.Repositories;
 using CookiesRecepie.Utilities;
 
 namespace CookiesRecepie.Services
 {
-    public class RepositoryService(Repository repository, List<Ingredient> allIngredients)
+    public class RepositoryService(Repository repository)
     {
         private readonly Repository _repository = repository;
-        private readonly List<Ingredient> _allIngredients = allIngredients;
 
         public void Save(List<int> ingredientIDs)
         {
             var ingredientIDsAsString = RecipeFormater.RecipeToString(ingredientIDs);
-            if (ingredientIDsAsString == "") return;
+            if (string.IsNullOrEmpty(ingredientIDsAsString)) return;
             
             if (CheckIfExistentRepository())
             {
